@@ -1,6 +1,26 @@
 namespace App;
 
-record User(string SSN, string Password);
+enum Permission
+{
+    UserAdd = 13,
+    ViewUsers = 25,
+}
+
+record User(string SSN, string Password)
+{
+    public List<Permission> Permissions = new();
+
+    public string ToSaveString()
+    {
+        string result = $"{SSN},{Password},";
+        foreach(Permission permission in Permissions)
+        {
+            int permission_value = (int)permission;
+            result += $"{permission_value.ToString("X2")}";
+        }
+        return result;
+    }
+}
 
 /*
 class User
@@ -15,3 +35,5 @@ class User
     }
 }
 */
+
+
