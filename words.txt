@@ -1,0 +1,7 @@
+these
+are
+some
+lines
+in
+a
+file
